@@ -39,10 +39,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.test.app.ui.screens.tags.ResultScreenTags
 import com.test.app.ui.viewmodel.SumUiState
 import com.test.app.ui.viewmodel.SumViewModel
 
@@ -59,11 +61,11 @@ fun ResultScreen(
     Scaffold(
         topBar = {
             LargeTopAppBar(
-                title = { 
+                title = {
                     Text(
                         "AsyncSum",
                         fontWeight = FontWeight.Bold
-                    ) 
+                    )
                 },
                 scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.largeTopAppBarColors(
@@ -79,7 +81,8 @@ fun ResultScreen(
                     icon = { Icon(Icons.Default.Add, "Add") },
                     text = { Text("New Calculation") },
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.testTag(tag = ResultScreenTags.NEW_CALCULATION_FAB)
                 )
             }
         },
@@ -126,18 +129,23 @@ fun ResultScreen(
                                 text = "Start Your First Calculation",
                                 style = MaterialTheme.typography.headlineMedium,
                                 textAlign = TextAlign.Center,
-                                fontWeight = FontWeight.SemiBold
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.testTag(ResultScreenTags.IDLE_TITLE)
                             )
                             Text(
                                 text = "Tap the button below to begin",
                                 style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.testTag(ResultScreenTags.IDLE_TEXT)
                             )
                         }
+
                         is SumUiState.Loading -> {
                             Box(contentAlignment = Alignment.Center) {
                                 CircularProgressIndicator(
-                                    modifier = Modifier.size(100.dp),
+                                    modifier = Modifier
+                                        .size(100.dp)
+                                        .testTag(tag = ResultScreenTags.PROGRESS_INDICATOR),
                                     strokeWidth = 8.dp,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -154,12 +162,14 @@ fun ResultScreen(
                                 fontWeight = FontWeight.Medium
                             )
                         }
+
                         is SumUiState.Success -> {
                             Text(
                                 text = "Calculation Result",
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.secondary,
-                                letterSpacing = 2.sp
+                                letterSpacing = 2.sp,
+                                modifier = Modifier.testTag(tag = ResultScreenTags.SUCCESS_TITLE)
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
@@ -168,7 +178,8 @@ fun ResultScreen(
                                     fontSize = 80.sp,
                                     fontWeight = FontWeight.Black
                                 ),
-                                color = MaterialTheme.colorScheme.primary
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.testTag(tag = ResultScreenTags.SUCCESS_RESULT)
                             )
                             Box(
                                 modifier = Modifier
@@ -180,10 +191,12 @@ fun ResultScreen(
                                     "SUCCESS",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.testTag(tag = ResultScreenTags.SUCCESS_BOTTOM_LABEL)
                                 )
                             }
                         }
+
                         is SumUiState.Error -> {
                             Icon(
                                 imageVector = Icons.Default.Error,
@@ -197,7 +210,8 @@ fun ResultScreen(
                                 style = MaterialTheme.typography.headlineSmall,
                                 color = MaterialTheme.colorScheme.error,
                                 textAlign = TextAlign.Center,
-                                fontWeight = FontWeight.Medium
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier.testTag(tag = ResultScreenTags.ERROR_MESSAGE)
                             )
                         }
                     }
